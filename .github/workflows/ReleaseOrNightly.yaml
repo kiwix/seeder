@@ -109,21 +109,15 @@ jobs:
 
   docker:
     name: Deploy Seeder Image
-    runs-on: ubuntu-26.04
-    if: github.event_name == 'release'
-    steps:
-      - uses: actions/checkout@v7
-      - name: Publish Docker Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: kiwix/bittorrent-seeder
-          tag-pattern: /^([0-9.]+)$/
-          latest-on-tag: true
-          restrict-to: kiwix/seeder
-          platforms: |
-            linux/amd64
-            linux/arm64
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: ${{ github.repository == 'kiwix/seeder' && (github.event_name == 'release') }}
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: kiwix/bittorrent-seeder
+      platforms: |
+        linux/amd64
+        linux/arm64
+      tag-pattern: /^([0-9.]+)$/
+      latest-on-tag: true
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
