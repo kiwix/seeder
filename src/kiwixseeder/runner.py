@@ -178,36 +178,25 @@ class Runner:
                 book.btih = btihs[0]
                 unselected_books.remove(book.btih)
 
-        # get added_on for all btih
-        all_added_ts: dict[str, int] = dict(
-            zip(
-                unselected_books,
-                self.manager.get_all_added_ts(unselected_books),
-                strict=False,
-            )
-        )
-        # keep those that are within --keep duration
-        keep_until = (
-            self.now - datetime.timedelta(seconds=context.keep_for)
-        ).timestamp()
-        for btih in unselected_books:
-            # keep (remove from unselected) is added to BT after that date in the past
-            if all_added_ts[btih] > keep_until:
-                unselected_books.remove(btih)
-            else:
-                logger.error(
-                    f"{self.manager.get(btih).added_on} is before {keep_until}"
-                )
-
         if not unselected_books:
             logger.info("> None")
             return
 
+        keep_until = self.now - datetime.timedelta(seconds=context.keep_for)
+        outdated_torrents = [
+            torrent
+            for torrent in self.manager.get_all(btihs=unselected_books)
+            if torrent.added_on <= keep_until
+        ]
+        if not outdated_torrents:
+            logger.info("> None")
+            return
+
         logger.info(
-            f"{self.banner}Removing {len(unselected_books)} torrents: "
+            f"{self.banner}Removing {len(outdated_torrents)} torrents: "
             "outside filters or not in catalog and anterior to --keep"
         )
-        for torrent in self.manager.get_all(btihs=unselected_books):
+        for torrent in outdated_torrents:
             logger.info(f"- {torrent!s}")
             if context.dry_run:
                 continue

@@ -112,15 +112,6 @@ class TorrentManager:
         finally:
             self.reload()
 
-    def get_all_added_ts(self, btihs: list[str]) -> list[int]:
-        """added-on timestamps for a list of btihs"""
-        return [
-            int(tdict["added_on"])
-            for tdict in client.torrents.info(
-                torrent_hashes=btihs, SIMPLE_RESPONSES=True
-            )
-        ]
-
     def get_all(self, btihs: list[str] | None = None) -> Generator[TorrentInfo]:
         """TorrentInfo for all btihs or a supplied list of them"""
         if not btihs:
