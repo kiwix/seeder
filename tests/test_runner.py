@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from pathlib import Path
 from unittest.mock import Mock, call
 
@@ -46,7 +46,7 @@ def test_cleanup_respects_keep_for_each_torrent(
         {
             "hash": btih,
             "name": runner.manager.btihs[btih],
-            "added_on": int((runner.now - datetime.timedelta(hours=age)).timestamp()),
+            "added_on": int((runner.now - dt.timedelta(hours=age)).timestamp()),
             "size": 1024,
         }
         for btih, age in returned_ages

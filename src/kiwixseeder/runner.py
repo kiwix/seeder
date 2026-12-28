@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import fnmatch
 from http import HTTPStatus
 
@@ -27,7 +27,7 @@ logger = context.logger
 class Runner:
     def __init__(self) -> None:
         self.exit_requested: bool = False
-        self.now = datetime.datetime.now(datetime.UTC)
+        self.now = dt.datetime.now(dt.UTC)
         self.manager: TorrentManager = TorrentManager()
         self.catalog: Catalog = Catalog()
         self.books: list[Book] = []
@@ -182,7 +182,7 @@ class Runner:
             logger.info("> None")
             return
 
-        keep_until = self.now - datetime.timedelta(seconds=context.keep_for)
+        keep_until = self.now - dt.timedelta(seconds=context.keep_for)
         outdated_torrents = [
             torrent
             for torrent in self.manager.get_all(btihs=unselected_books)

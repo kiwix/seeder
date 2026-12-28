@@ -1,6 +1,6 @@
 # pyright: reportUnknownMemberType=false, reportArgumentType=false, reportUnknownArgumentType=false, reportUnknownParameterType=false, reportUnknownVariableType=false, reportMissingImports=false
 
-import datetime
+import datetime as dt
 import time
 from collections.abc import Generator
 from dataclasses import dataclass
@@ -25,7 +25,7 @@ class TorrentInfo:
 
     btih: str
     filename: str
-    added_on: datetime.datetime
+    added_on: dt.datetime
     size: int
 
     @classmethod
@@ -33,9 +33,7 @@ class TorrentInfo:
         return cls(
             btih=str(tdict["hash"]),
             filename=str(tdict["name"]),
-            added_on=datetime.datetime.fromtimestamp(
-                int(tdict["added_on"]), tz=datetime.UTC
-            ),
+            added_on=dt.datetime.fromtimestamp(int(tdict["added_on"]), tz=dt.UTC),
             size=int(tdict["size"]),
         )
 
@@ -44,8 +42,8 @@ class TorrentInfo:
         return cls(
             btih=tdict.properties.hash,
             filename=tdict.properties.name,
-            added_on=datetime.datetime.fromtimestamp(
-                tdict.properties.addition_date, tz=datetime.UTC
+            added_on=dt.datetime.fromtimestamp(
+                tdict.properties.addition_date, tz=dt.UTC
             ),
             size=tdict.properties.total_size,
         )
